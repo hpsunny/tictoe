@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daily Self-Improvement Tic-Tac-Toe</title>
+
+<style>
+body {
+  background: #0f172a;
+  color: #e5e7eb;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30px;
+}
+
+h1 {
+  margin-bottom: 5px;
+}
+
+p {
+  margin-bottom: 15px;
+  color: #94a3b8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 320px;
+}
+
+.cell {
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 15px;
+  min-height: 90px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.cell:hover {
+  background: #334155;
+}
+
+.done {
+  background: #16a34a;
+  color: #052e16;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.win {
+  margin-top: 15px;
+  font-size: 20px;
+  color: #22c55e;
+}
+
+button {
+  margin-top: 15px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Daily Discipline Tic-Tac-Toe</h1>
+<p>Win by completing any 3 tasks in a line</p>
+
+<div class="grid" id="grid"></div>
+
+<div class="win" id="winMsg"></div>
+<button onclick="resetGame()">Reset Day</button>
+
+<script>
+/* FIXED TASKS (3×3 BOARD) */
+const tasks = [
+  "Wash your face",
+  "Make your bed",
+  "10 minutes meditation",
+
+  "20 pushups",
+  "Take a shower",
+  "Go on a walk",
+
+  "Eat breakfast",
+  "Watch YouTube (intentional)",
+  "Random productive task"
+];
+
+/* BIG RANDOM PRODUCTIVE TASK LIST */
+const randomTasks = [
+  "Read 5 pages of a book",
+  "Drink 2 glasses of water",
+  "Stretch for 10 minutes",
+  "Clean your desk",
+  "Journal one page",
+  "Practice English speaking",
+  "Learn 5 new English words",
+  "Meditate for 5 minutes",
+  "Plan tomorrow’s tasks",
+  "Delete one useless app",
+  "Do 20 squats",
+  "Do 15 jumping jacks",
+  "Practice deep breathing",
+  "Fix your posture for 5 minutes",
+  "Clean phone gallery",
+  "Organize wardrobe",
+  "Write 3 goals",
+  "Avoid phone for 15 minutes",
+  "Drink warm water",
+  "Sunlight exposure 5 minutes",
+  "Practice typing",
+  "Clean laptop keyboard",
+  "Compliment yourself",
+  "Visualize your future",
+  "Help someone at home",
+  "Read one article",
+  "Track expenses",
+  "Stretch neck & shoulders",
+  "Plan your week",
+  "Do wall sit 30 sec",
+  "Clean shoes",
+  "Practice gratitude",
+  "Write one idea",
+  "Learn one shortcut",
+  "Declutter bag",
+  "Practice calm breathing",
+  "Drink water mindfully",
+  "Sit silently for 2 minutes",
+  "Re-organize files",
+  "Practice focus 10 minutes"
+];
+
+const grid = document.getElementById("grid");
+const winMsg = document.getElementById("winMsg");
+let completed = Array(9).fill(false);
+
+/* CREATE GRID */
+tasks.forEach((task, index) => {
+  const cell = document.createElement("div");
+  cell.className = "cell";
+  cell.innerText = task;
+
+  cell.onclick = () => {
+    if (completed[index]) return;
+
+    if (task === "Random productive task") {
+      const random =
+        randomTasks[Math.floor(Math.random() * randomTasks.length)];
+      cell.innerText = random;
+    }
+
+    cell.classList.add("done");
+    completed[index] = true;
+    checkWin();
+  };
+
+  grid.appendChild(cell);
+});
+
+/* CHECK WIN */
+function checkWin() {
+  const wins = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  wins.forEach(combo => {
+    if (combo.every(i => completed[i])) {
+      winMsg.innerText = "🔥 YOU WON TODAY!";
+    }
+  });
+}
+
+/* RESET */
+function resetGame() {
+  completed.fill(false);
+  winMsg.innerText = "";
+  document.querySelectorAll(".cell").forEach((cell, i) => {
+    cell.className = "cell";
+    cell.innerText = tasks[i];
+  });
+}
+</script>
+
+</body>
+</html>
